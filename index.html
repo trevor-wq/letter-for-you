@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>love letter :></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffc0cb; /* Magandang kulay pink sa paligid */
+            display: flex;
+            justify-content: center; /* EKSAKTO SA GITNA */
+            align-items: center;     /* EKSAKTO SA GITNA */
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Segoe UI', serif;
+        }
+
+        /* MGA PUSONG KULAY PINK - UMAANGAT AGAD, WALANG DELAY */
+        .heart {
+            position: absolute;
+            color: #ff69b4; /* Kulay pink na puso */
+            font-size: 28px;
+            animation: floatUp 6s infinite linear;
+            opacity: 0.8;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.6);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            100% {
+                transform: translateY(-50px) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* KAHON NG SULAT - MALINIS AT SA GITNA */
+        .letter-box {
+            background: #ffffff; /* Puti ang likod */
+            width: 100%;
+            max-width: 500px;
+            padding: 80px 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.4);
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .touch-text {
+            color: #ff1493;
+            font-size: 32px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .message {
+            color: #000000; /* Itim na sulat */
+            font-size: 36px;
+            line-height: 1.8;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease;
+            display: none;
+        }
+
+        .warning {
+            color: #d63031; /* Pulang kulay para sa babala */
+            font-size: 20px;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+
+        .show .touch-text {
+            display: none;
+        }
+
+        .show .message {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- MARAMING PUSO - UMAANGAT AGAD -->
+<div class="heart" style="left: 3%; animation-delay: 0s;">💖</div>
+<div class="heart" style="left: 12%; animation-delay: 0.5s;">💕</div>
+<div class="heart" style="left: 21%; animation-delay: 1s;">💗</div>
+<div class="heart" style="left: 30%; animation-delay: 0.2s;">💖</div>
+<div class="heart" style="left: 39%; animation-delay: 0.7s;">💕</div>
+<div class="heart" style="left: 48%; animation-delay: 1.2s;">💗</div>
+<div class="heart" style="left: 57%; animation-delay: 0.3s;">💖</div>
+<div class="heart" style="left: 66%; animation-delay: 0.8s;">💕</div>
+<div class="heart" style="left: 75%; animation-delay: 1.3s;">💗</div>
+<div class="heart" style="left: 84%; animation-delay: 0.4s;">💖</div>
+<div class="heart" style="left: 93%; animation-delay: 0.9s;">💕</div>
+
+<div class="heart" style="left: 7%; animation-delay: 1.5s;">💗</div>
+<div class="heart" style="left: 18%; animation-delay: 2s;">💖</div>
+<div class="heart" style="left: 33%; animation-delay: 2.5s;">💕</div>
+<div class="heart" style="left: 44%; animation-delay: 1.7s;">💗</div>
+<div class="heart" style="left: 55%; animation-delay: 2.2s;">💖</div>
+<div class="heart" style="left: 66%; animation-delay: 2.7s;">💕</div>
+<div class="heart" style="left: 77%; animation-delay: 1.9s;">💗</div>
+<div class="heart" style="left: 88%; animation-delay: 2.4s;">💖</div>
+<div class="heart" style="left: 96%; animation-delay: 2.9s;">💕</div>
+
+<div class="heart" style="left: 10%; animation-delay: 3.2s;">💗</div>
+<div class="heart" style="left: 28%; animation-delay: 3.7s;">💖</div>
+<div class="heart" style="left: 50%; animation-delay: 3s;">💕</div>
+<div class="heart" style="left: 72%; animation-delay: 3.5s;">💗</div>
+<div class="heart" style="left: 90%; animation-delay: 4s;">💖</div>
+
+<!-- ANG KAHON SA EKSAKTONG GITNA -->
+<div class="letter-box" id="letterBox" onclick="showMessage()">
+    <p class="touch-text">Touch this ❤️</p>
+    <div class="message">
+        I love you<br>
+        by anonymous
+        <div class="warning">⚠️ in 3 minutes your account will be hacked</div>
+    </div>
+</div>
+
+<script>
+    function showMessage() {
+        document.getElementById('letterBox').classList.add('show');
+    }
+</script>
+
+</body>
+</html>
